@@ -7,6 +7,7 @@ interface Props {
 }
 
 const { repo, compact = false } = Astro.props;
+const isExternal = (href: string) => /^https?:\/\//.test(href);
 ---
 
 <article class:list={['repo-card', compact && 'repo-card-compact']}>
@@ -53,13 +54,23 @@ const { repo, compact = false } = Astro.props;
     </ul>
     <div class="repo-links">
       {repo.paperUrl && (
-        <a href={repo.paperUrl} class="repo-cta">
-          Paper &rarr;
+        <a
+          href={repo.paperUrl}
+          target={isExternal(repo.paperUrl) ? '_blank' : undefined}
+          rel={isExternal(repo.paperUrl) ? 'noopener noreferrer' : undefined}
+          class="repo-cta"
+        >
+          {isExternal(repo.paperUrl) ? 'Writeup ↗' : 'Paper →'}
         </a>
       )}
       {repo.explorerUrl && (
-        <a href={repo.explorerUrl} class="repo-cta">
-          Explorer &rarr;
+        <a
+          href={repo.explorerUrl}
+          target={isExternal(repo.explorerUrl) ? '_blank' : undefined}
+          rel={isExternal(repo.explorerUrl) ? 'noopener noreferrer' : undefined}
+          class="repo-cta"
+        >
+          {isExternal(repo.explorerUrl) ? 'Explorer ↗' : 'Explorer →'}
         </a>
       )}
       <a

@@ -47,6 +47,24 @@ export const REPOS: OpenSourceRepo[] = [
     tags: ['Clifford Algebra', 'LLM Architecture', 'Mechanistic Interpretability', 'PyTorch'],
   },
   {
+    name: 'media-landscape',
+    title: 'The Media Landscape — Dynamical Systems Study of Attention & Polarization',
+    url: 'https://github.com/beegieb/media-landscape',
+    paperUrl: 'https://beegieb.github.io/media-landscape/',
+    language: 'Python',
+    year: 2026,
+    featured: true,
+    category: 'Research',
+    summary:
+      'Open-source dynamical systems framework and empirical study testing media–audience feedback, 15-year agenda polarization, platform outrage incentives, paywall friction, and cross-cluster information flow across TV, Wikipedia, Hacker News, YouTube, Podcasts, and Substack.',
+    highlights: [
+      'Combines 15 years of GDELT TV transcripts, 10 years of Wikipedia attention, 1,680 exact-hour crisis observations, and 26,000+ cross-platform items',
+      'Includes a tracked double-blind 300-title semantic outrage benchmark (κ = 0.906) and a 349-edge Substack recommendation network analysis',
+      'Self-contained illustrated web writeup with 6 reproducible figures and full Python pipeline',
+    ],
+    tags: ['Dynamical Systems', 'Empirical Study', 'Network Analysis', 'Python'],
+  },
+  {
     name: 'kaggle_see_click_fix',
     title: 'See Click Predict Fix — Kaggle 2nd Place',
     url: 'https://github.com/beegieb/kaggle_see_click_fix',
