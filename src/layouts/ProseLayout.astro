@@ -40,6 +40,7 @@ const {
 } = Astro.props;
 
 const tocHeadings = headings.filter((h) => h.depth >= 2 && h.depth <= 3);
+const isExternal = (href: string) => /^https?:\/\//.test(href);
 ---
 
 <BaseLayout title={title} description={description} ogType="article">
@@ -72,17 +73,20 @@ const tocHeadings = headings.filter((h) => h.depth >= 2 && h.depth <= 3);
 
       {actions.length > 0 && (
         <div class="action-row">
-          {actions.map((action) => (
-            <a
-              href={action.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              class:list={['btn', action.primary && 'btn-primary']}
-            >
-              <span>{action.label}</span>
-              <span aria-hidden="true">&#8599;</span>
-            </a>
-          ))}
+          {actions.map((action) => {
+            const external = isExternal(action.href);
+            return (
+              <a
+                href={action.href}
+                target={external ? '_blank' : undefined}
+                rel={external ? 'noopener noreferrer' : undefined}
+                class:list={['btn', action.primary && 'btn-primary']}
+              >
+                <span>{action.label}</span>
+                <span aria-hidden="true">{external ? '↗' : '→'}</span>
+              </a>
+            );
+          })}
         </div>
       )}
 

@@ -6,8 +6,22 @@ interface Props {
 }
 
 const { project } = Astro.props;
-const { title, summary, date, status, tags, repoUrl, repoLabel, paperUrl, demoUrl, draft } =
-  project.data;
+const {
+  title,
+  summary,
+  date,
+  status,
+  tags,
+  repoUrl,
+  repoLabel,
+  paperUrl,
+  paperLabel,
+  demoUrl,
+  demoLabel,
+  draft,
+} = project.data;
+
+const isExternal = (href: string) => /^https?:\/\//.test(href);
 ---
 
 <article class="research-card">
@@ -23,6 +37,41 @@ const { title, summary, date, status, tags, repoUrl, repoLabel, paperUrl, demoUr
 
   <p class="research-summary">{summary}</p>
 
+  {(paperUrl || demoUrl || repoUrl) && (
+    <div class="research-actions">
+      {paperUrl && (
+        <a
+          href={paperUrl}
+          target={isExternal(paperUrl) ? '_blank' : undefined}
+          rel={isExternal(paperUrl) ? 'noopener noreferrer' : undefined}
+          class="btn btn-primary btn-sm"
+        >
+          {paperLabel ?? 'Web Paper'} {isExternal(paperUrl) ? '↗' : '→'}
+        </a>
+      )}
+      {demoUrl && (
+        <a
+          href={demoUrl}
+          target={isExternal(demoUrl) ? '_blank' : undefined}
+          rel={isExternal(demoUrl) ? 'noopener noreferrer' : undefined}
+          class="btn btn-sm"
+        >
+          {demoLabel ?? 'Interactive Explorer'} {isExternal(demoUrl) ? '↗' : '→'}
+        </a>
+      )}
+      {repoUrl && (
+        <a
+          href={repoUrl}
+          target={isExternal(repoUrl) ? '_blank' : undefined}
+          rel={isExternal(repoUrl) ? 'noopener noreferrer' : undefined}
+          class="btn btn-sm btn-mono"
+        >
+          {repoLabel ?? extractRepoName(repoUrl)} {isExternal(repoUrl) ? '↗' : '→'}
+        </a>
+      )}
+    </div>
+  )}
+
   <div class="research-footer">
     {tags.length > 0 && (
       <ul class="tag-list" aria-label="Research topics">
@@ -32,39 +81,7 @@ const { title, summary, date, status, tags, repoUrl, repoLabel, paperUrl, demoUr
       </ul>
     )}
 
-    <div class="research-links">
-      <a href={`/research/${project.id}`} class="link-writeup">Writeup &rarr;</a>
-      {repoUrl && (
-        <a
-          href={repoUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          class="link-repo"
-        >
-          {repoLabel ?? extractRepoName(repoUrl)} &#8599;
-        </a>
-      )}
-      {paperUrl && (
-        <a
-          href={paperUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          class="link-external"
-        >
-          Paper &#8599;
-        </a>
-      )}
-      {demoUrl && (
-        <a
-          href={demoUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          class="link-external"
-        >
-          Demo &#8599;
-        </a>
-      )}
-    </div>
+    <a href={`/research/${project.id}`} class="link-writeup">Overview &rarr;</a>
   </div>
 </article>
 
@@ -73,7 +90,7 @@ const { title, summary, date, status, tags, repoUrl, repoLabel, paperUrl, demoUr
     background: var(--bg-elevated);
     border: 1px solid var(--border);
     border-radius: var(--radius-md);
-    padding: 1.35rem 1.5rem;
+    padding: 1.4rem 1.55rem;
     box-shadow: var(--shadow-sm);
     transition: border-color 0.16s ease, box-shadow 0.16s ease;
   }
@@ -96,7 +113,7 @@ const { title, summary, date, status, tags, repoUrl, repoLabel, paperUrl, demoUr
 
   .research-title {
     font-family: var(--font-serif);
-    font-size: 1.3rem;
+    font-size: 1.35rem;
     font-weight: 500;
     margin: 0 0 0.5rem;
   }
@@ -116,6 +133,23 @@ const { title, summary, date, status, tags, repoUrl, repoLabel, paperUrl, demoUr
     color: var(--text-secondary);
   }
 
+  .research-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+    margin-bottom: 1.05rem;
+  }
+
+  .btn-sm {
+    font-size: 0.82rem;
+    padding: 0.36rem 0.75rem;
+  }
+
+  .btn-mono {
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+  }
+
   .research-footer {
     display: flex;
     flex-wrap: wrap;
@@ -126,30 +160,9 @@ const { title, summary, date, status, tags, repoUrl, repoLabel, paperUrl, demoUr
     border-top: 1px solid var(--border);
   }
 
-  .research-links {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.95rem;
+  .link-writeup {
     font-size: 0.86rem;
     font-weight: 500;
-  }
-
-  .link-repo {
-    font-family: var(--font-mono);
-    font-size: 0.78rem;
-    color: var(--text-secondary);
-  }
-
-  .link-repo:hover {
-    color: var(--accent);
-  }
-
-  .link-external {
-    color: var(--text-secondary);
-  }
-
-  .link-external:hover {
-    color: var(--accent);
+    white-space: nowrap;
   }
 </style>

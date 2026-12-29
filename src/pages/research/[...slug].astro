@@ -19,18 +19,25 @@ const { project } = Astro.props;
 const { Content, headings } = await render(project);
 
 const actions: Array<{ label: string; href: string; primary?: boolean }> = [];
+if (project.data.paperUrl) {
+  actions.push({
+    label: project.data.paperLabel ?? 'Read Web Paper',
+    href: project.data.paperUrl,
+    primary: true,
+  });
+}
+if (project.data.demoUrl) {
+  actions.push({
+    label: project.data.demoLabel ?? 'Interactive Explorer',
+    href: project.data.demoUrl,
+  });
+}
 if (project.data.repoUrl) {
   actions.push({
     label: `Code: ${project.data.repoLabel ?? extractRepoName(project.data.repoUrl)}`,
     href: project.data.repoUrl,
-    primary: true,
+    primary: actions.length === 0,
   });
-}
-if (project.data.paperUrl) {
-  actions.push({ label: 'Paper / Preprint', href: project.data.paperUrl });
-}
-if (project.data.demoUrl) {
-  actions.push({ label: 'Interactive Demo', href: project.data.demoUrl });
 }
 ---
 

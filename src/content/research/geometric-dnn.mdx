@@ -1,0 +1,65 @@
+---
+title: "Spacetime Clifford Algebra in Neural Networks"
+summary: "An empirical and mechanistic investigation across 9,369 iso-parameter runs testing Cl(p, q) geometric products, a 4.8× faster orthonormal M₄(ℝ) kernel, and balanced sigmoid-gated Clifford attention from finite-group grokking to 124M GPT-2 Small (2.5B tokens)."
+date: 2026-12-29
+status: "completed"
+tags: ["Clifford Algebra", "Transformers", "Mechanistic Interpretability", "Deep Learning"]
+repoUrl: "https://github.com/beegieb/geometric-dnn"
+repoLabel: "beegieb/geometric-dnn"
+paperUrl: "/geometric-dnn/"
+paperLabel: "Read Web Paper"
+demoUrl: "/geometric-dnn/explorer/"
+demoLabel: "Interactive 50M / 124M Explorer"
+featured: true
+draft: false
+---
+
+`geometric-dnn` investigates a concrete architectural question under strict iso-parameter budgets: **what happens when a neural network treats hidden sub-vectors as multivectors in a Clifford algebra $\mathrm{Cl}(p, q)$—and composes them via associative geometric products rather than diagonal activations alone?**
+
+Across **9,369 controlled training runs** spanning eight finite groups, 3D rigid-motion ($O_h$) and permutation ($S_5$) sequence transformers, compositional language (SCAN), 3.1M TinyStories LMs, 50M FineWeb-Edu and Code+Math+Prose GPTs, and **124M GPT-2 Small models trained on 2.5B tokens**, this project maps both where geometric algebra yields genuine structural advantages and where simpler 1D gated controls remain competitive.
+
+## Hosted Paper & Interactive Explorer
+
+- **[Full Web Paper](/geometric-dnn/)** — Publication-style HTML writeup with KaTeX derivations, inline vector figures, ablations, honest limitations, and BibTeX.
+- **[Spacetime 50M & 124M Interactive Explorer](/geometric-dnn/explorer/)** — Standalone zero-backend explorer for inspecting live attention X-rays, the 64-head Copy/Compose brain map, the spontaneous Grade-0 identity surge, 3D concept geometry, the 8-arm 50M Code+Math lab, and 124M 3-stage causal gate surgery.
+- **[Source Code on GitHub](https://github.com/beegieb/geometric-dnn)** — Reproducible PyTorch library (`gdnn`), native $M_4(\mathbb{R})$ kernels, training scripts, mechanistic probes, and test suite (MIT License).
+
+## Headline Results Across Phases
+
+| Phase | Setting | Iso-Parameter Result | Mechanistic Finding |
+| :--- | :--- | :--- | :--- |
+| **Exp 1 / 1b** | 8 finite groups (8,319 runs, $\mathrm{Cl}(8,0) \cong M_{16}(\mathbb{R})$) | **Phase transition at max irrep dim $\ge 3$:** `gsquare` reaches `0.175`–`0.25` training fraction across all 5 higher-irrep non-abelian groups where `relu` fails (`>0.5`). | Associative matrix structure lets single-layer quadratic blocks compose multi-dimensional non-abelian irreps directly. |
+| **Phase 1 & 2** | 3D $O_h$, $S_5$, SCAN, TinyStories (3.1M) | `dense-geoglu` beats `SwiGLU` on $O_h$ (`0.930` vs `0.868`) and TinyStories (`6.39` vs `6.40` PPL with zero elementwise activations). | Reversion ($\hat{u}v\tilde{\hat{u}}$) breaks central pseudoscalar symmetry, collapsing `v`'s central `G0+G3` energy from `25%` to `6–8%`. |
+| **Phase 3** | Indefinite spacetime signatures $\mathrm{Cl}(p,q)$ | All three indefinite 4D signatures outperform Euclidean $\mathrm{Cl}(4,0)$ (`0.837`) on `s5_seq`; **$\mathrm{Cl}(3,1)$ reaches `0.967 ± 0.037`**. | Indefinite signatures split bivectors into compact rotations ($B^2=-1$) and hyperbolic boosts ($B^2=+1$); $\mathrm{Cl}(3,1) \cong M_4(\mathbb{R})$ holds $S_5$'s 4D irrep natively. |
+| **Phase 4** | Balanced Sigmoid-Gated Clifford Attention | Convex blend between Copy $C_t$ and Compose $\hat{Q}_t \star C_t$ hits **`0.999` / `0.999`** on `s5_seq` / `oh_pose` and **`6.33 ± 0.01` PPL** on TinyStories. | Resolves the ungated *copy-head conflict* on natural language and induces spontaneous Copy vs. Compose head specialization. |
+| **Phase 5** | Native $M_4(\mathbb{R})$ Kernel & 50M GPT (500M tok) | Orthonormal $M_4(\mathbb{R})$ kernel runs **4.8× faster** (93–96% of standard GPT throughput). Both `diag-tok` (`2.4890`) and `sta-tok` (`2.4996`) beat `std` (`2.5104`). | Uncovered a **10.6× Grade-0 identity surge** in early layers, **5/5 induction-head separation** ($r=-0.89$), and the **Shared-$Q$ Interference Law**. |
+| **Phase 6** | **124M GPT-2 Small × 2.5B tokens** (Code+Math+Prose) | Both gated arms break sub-8.0 PPL: **`diag-tok` `7.94` PPL** and **`sta-tok` `7.98` PPL** vs `std` `8.05` PPL; scaling 50M → 124M shrinks the `sta`/`diag` gap **2.7× overall** and **6.4× on Code**. | Causal stage-surgery proves a **3-Stage 12-Layer Spacetime Circuit**: `L0–L4` near-identity Lie perturbations (`81.6%` `G0`, 13.1× random) → `L5–L7` Copy bottleneck (8 heads control induction) → `L8–L11` full Clifford composition (`g=0.655`). |
+
+## Core Kernel & Usage
+
+The orthonormal $M_4(\mathbb{R})$ isomorphism compiles the 16D Minkowski Spacetime Algebra $\mathrm{Cl}(3,1)$ geometric product into a single real $4 \times 4$ matrix multiply:
+
+```python
+import torch
+from gdnn import Algebra, pick_device
+from gdnn.m4_fused import m4_mul, blades_to_m4, m4_to_blades
+
+device = pick_device()
+sta = Algebra(3, 1).to(device)
+a, b = torch.randn(2, 256, sta.dim, device=device)
+
+ab = sta.gp(a, b)
+ab_m4 = m4_mul(blades_to_m4(a, 3, 1), blades_to_m4(b, 3, 1))
+assert torch.allclose(m4_to_blades(ab_m4, 3, 1), ab / 4.0, atol=1e-5)
+```
+
+## Citation
+
+```bibtex
+@misc{horbal2026geometricdnn,
+  author       = {Horbal, Miroslaw},
+  title        = {Spacetime Clifford Algebra in Neural Networks: From Finite-Group Grokking to 124M-Parameter Language Models},
+  year         = {2026},
+  howpublished = {\url{https://github.com/beegieb/geometric-dnn}}
+}
+```

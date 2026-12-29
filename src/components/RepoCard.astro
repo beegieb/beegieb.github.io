@@ -51,14 +51,26 @@ const { repo, compact = false } = Astro.props;
         <li class="tag">{tag}</li>
       ))}
     </ul>
-    <a
-      href={repo.url}
-      target="_blank"
-      rel="noopener noreferrer"
-      class="repo-cta"
-    >
-      View on GitHub &rarr;
-    </a>
+    <div class="repo-links">
+      {repo.paperUrl && (
+        <a href={repo.paperUrl} class="repo-cta">
+          Paper &rarr;
+        </a>
+      )}
+      {repo.explorerUrl && (
+        <a href={repo.explorerUrl} class="repo-cta">
+          Explorer &rarr;
+        </a>
+      )}
+      <a
+        href={repo.url}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="repo-cta repo-cta-muted"
+      >
+        GitHub &#8599;
+      </a>
+    </div>
   </div>
 </article>
 
@@ -167,10 +179,25 @@ const { repo, compact = false } = Astro.props;
     border-top: 1px solid var(--border);
   }
 
+  .repo-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.85rem;
+  }
+
   .repo-cta {
     font-size: 0.85rem;
     font-weight: 500;
     white-space: nowrap;
+  }
+
+  .repo-cta-muted {
+    color: var(--text-secondary);
+  }
+
+  .repo-cta-muted:hover {
+    color: var(--accent);
   }
 
   @media (max-width: 640px) {

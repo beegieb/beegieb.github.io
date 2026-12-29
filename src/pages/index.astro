@@ -28,9 +28,35 @@ const research = (await getPublishedResearch()).slice(0, 3);
       >
         GitHub (@{SITE.handle}) &#8599;
       </a>
-      <a href="/open-source" class="btn">Open Source</a>
       <a href="/research" class="btn">Research</a>
+      <a href="/open-source" class="btn">Open Source</a>
       <a href="/blog" class="btn">Blog</a>
+    </div>
+  </section>
+
+  {research.length > 0 && (
+    <section class="section">
+      <div class="section-header">
+        <h2 class="section-title">Research</h2>
+        <a href="/research" class="section-link">All research &rarr;</a>
+      </div>
+      <div class="card-stack">
+        {research.map((project) => (
+          <ResearchCard project={project} />
+        ))}
+      </div>
+    </section>
+  )}
+
+  <section class="section">
+    <div class="section-header">
+      <h2 class="section-title">Selected Open Source</h2>
+      <a href="/open-source" class="section-link">All repositories &rarr;</a>
+    </div>
+    <div class="card-stack">
+      {FEATURED_REPOS.map((repo) => (
+        <RepoCard repo={repo} compact />
+      ))}
     </div>
   </section>
 
@@ -58,32 +84,6 @@ const research = (await getPublishedResearch()).slice(0, 3);
       </p>
     </section>
   )}
-
-  {research.length > 0 && (
-    <section class="section">
-      <div class="section-header">
-        <h2 class="section-title">Research Projects</h2>
-        <a href="/research" class="section-link">All research &rarr;</a>
-      </div>
-      <div class="card-stack">
-        {research.map((project) => (
-          <ResearchCard project={project} />
-        ))}
-      </div>
-    </section>
-  )}
-
-  <section class="section">
-    <div class="section-header">
-      <h2 class="section-title">Selected Open Source</h2>
-      <a href="/open-source" class="section-link">All repositories &rarr;</a>
-    </div>
-    <div class="card-stack">
-      {FEATURED_REPOS.map((repo) => (
-        <RepoCard repo={repo} compact />
-      ))}
-    </div>
-  </section>
 </BaseLayout>
 
 <style>

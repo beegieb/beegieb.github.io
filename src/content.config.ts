@@ -1,6 +1,13 @@
 import { defineCollection, z } from 'astro:content';
 import { glob } from 'astro/loaders';
 
+const linkSchema = z
+  .string()
+  .refine(
+    (val) => val.startsWith('/') || /^https?:\/\//.test(val),
+    'Must be a root-relative path (/...) or an http(s) URL',
+  );
+
 const blog = defineCollection({
   loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/blog' }),
   schema: z.object({
@@ -22,10 +29,12 @@ const research = defineCollection({
     date: z.coerce.date(),
     status: z.enum(['active', 'completed', 'preprint', 'archived']).default('active'),
     tags: z.array(z.string()).default([]),
-    repoUrl: z.string().url().optional(),
+    repoUrl: linkSchema.optional(),
     repoLabel: z.string().optional(),
-    paperUrl: z.string().url().optional(),
-    demoUrl: z.string().url().optional(),
+    paperUrl: linkSchema.optional(),
+    paperLabel: z.string().optional(),
+    demoUrl: linkSchema.optional(),
+    demoLabel: z.string().optional(),
     featured: z.boolean().default(false),
     draft: z.boolean().default(false),
   }),

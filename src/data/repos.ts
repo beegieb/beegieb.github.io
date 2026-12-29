@@ -2,12 +2,20 @@ export interface OpenSourceRepo {
   name: string;
   title: string;
   url: string;
+  paperUrl?: string;
+  explorerUrl?: string;
   language: string;
   year: number;
   stars?: number;
   forks?: number;
   featured?: boolean;
-  category: 'Machine Learning' | 'Reinforcement Learning' | 'Optimization' | 'Simulation' | 'Competitions';
+  category:
+    | 'Research'
+    | 'Machine Learning'
+    | 'Reinforcement Learning'
+    | 'Optimization'
+    | 'Simulation'
+    | 'Competitions';
   summary: string;
   highlights: string[];
   tags: string[];
@@ -19,6 +27,25 @@ export interface OpenSourceRepo {
  * and the /open-source directory read directly from this list.
  */
 export const REPOS: OpenSourceRepo[] = [
+  {
+    name: 'geometric-dnn',
+    title: 'Geometric DNN — Spacetime Clifford Algebra in Neural Networks',
+    url: 'https://github.com/beegieb/geometric-dnn',
+    paperUrl: '/geometric-dnn/',
+    explorerUrl: '/geometric-dnn/explorer/',
+    language: 'Python',
+    year: 2026,
+    featured: true,
+    category: 'Research',
+    summary:
+      'Empirical and mechanistic study of Clifford algebra Cl(p, q) representations and balanced sigmoid-gated geometric attention across 9,369 controlled iso-parameter runs—from finite-group grokking up to 124M-parameter GPT-2 Small trained on 2.5B tokens.',
+    highlights: [
+      'Orthonormal M₄(ℝ) fused kernel achieves 4.8× speedup over general Cl(3,1) blades (93–96% of standard GPT throughput)',
+      'Balanced gated Clifford attention resolves the copy-head conflict, beats standard GPT at 50M and 124M, and reveals a 3-stage causal spacetime circuit',
+      'Includes full web paper and zero-backend interactive 50M/124M attention & causal surgery explorer',
+    ],
+    tags: ['Clifford Algebra', 'LLM Architecture', 'Mechanistic Interpretability', 'PyTorch'],
+  },
   {
     name: 'kaggle_see_click_fix',
     title: 'See Click Predict Fix — Kaggle 2nd Place',
@@ -78,7 +105,7 @@ export const REPOS: OpenSourceRepo[] = [
     year: 2016,
     stars: 1,
     forks: 1,
-    featured: true,
+    featured: false,
     category: 'Optimization',
     summary:
       'Clean, standalone Python implementation of the Follow-The-Regularized-Leader (FTRL-Proximal) online learning algorithm with L1/L2 regularization, well suited for high-dimensional sparse classification tasks.',
