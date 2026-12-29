@@ -1,0 +1,124 @@
+export interface OpenSourceRepo {
+  name: string;
+  title: string;
+  url: string;
+  language: string;
+  year: number;
+  stars?: number;
+  forks?: number;
+  featured?: boolean;
+  category: 'Machine Learning' | 'Reinforcement Learning' | 'Optimization' | 'Simulation' | 'Competitions';
+  summary: string;
+  highlights: string[];
+  tags: string[];
+}
+
+/**
+ * Curated open-source repositories from https://github.com/beegieb.
+ * Edit, reorder, or add entries here — both the Home page (featured items)
+ * and the /open-source directory read directly from this list.
+ */
+export const REPOS: OpenSourceRepo[] = [
+  {
+    name: 'kaggle_see_click_fix',
+    title: 'See Click Predict Fix — Kaggle 2nd Place',
+    url: 'https://github.com/beegieb/kaggle_see_click_fix',
+    language: 'Python',
+    year: 2014,
+    stars: 11,
+    forks: 4,
+    featured: true,
+    category: 'Competitions',
+    summary:
+      'Complete modeling pipeline behind a 2nd-place finish in Kaggle’s See Click Predict Fix civic-issue prediction competition. Combines Ridge linear models with geospatial and text feature engineering, cross-validation, and cached dataset transformations.',
+    highlights: [
+      'End-to-end reproducible feature pipeline over civic issue reports and geospatial data',
+      'Configurable JSON-driven experiment runner with cross-validation and model caching',
+    ],
+    tags: ['Ridge Regression', 'Feature Engineering', 'Kaggle', 'scikit-learn'],
+  },
+  {
+    name: 'categorical-algorithm',
+    title: 'Distributional RL (Categorical DQN / C51)',
+    url: 'https://github.com/beegieb/categorical-algorithm',
+    language: 'Python',
+    year: 2018,
+    featured: true,
+    category: 'Reinforcement Learning',
+    summary:
+      'TensorFlow implementation of the Categorical Algorithm (C51) from Bellemare, Dabney, and Munos (“A Distributional Perspective on Reinforcement Learning”, arXiv:1707.06887), modeling full return distributions rather than scalar Q-values.',
+    highlights: [
+      'Includes replay buffer, Atari environment wrapper (e.g., Breakout), and JSON model configs',
+      'Separate training and evaluation scripts with optional rendering and checkpointing',
+    ],
+    tags: ['Distributional RL', 'TensorFlow', 'Atari', 'Deep RL'],
+  },
+  {
+    name: 'MultiArmedBandits',
+    title: 'Multi-Armed Bandits & Simulator',
+    url: 'https://github.com/beegieb/MultiArmedBandits',
+    language: 'Python',
+    year: 2015,
+    stars: 3,
+    featured: true,
+    category: 'Reinforcement Learning',
+    summary:
+      'A modular collection of multi-armed bandit algorithms — including Bayesian/Beta Thompson sampling — paired with a simulation harness for benchmarking exploration strategies across repeated trials.',
+    highlights: [
+      'Supports Bernoulli arms, configurable delayed feedback, and multi-run Monte Carlo trials',
+      'Built-in summary reporting, accuracy and cumulative-payout plotting with confidence intervals, and CSV export',
+    ],
+    tags: ['Bandits', 'Thompson Sampling', 'Simulation', 'Online Decision Making'],
+  },
+  {
+    name: 'FTRLProximal',
+    title: 'FTRL-Proximal Online Classifier',
+    url: 'https://github.com/beegieb/FTRLProximal',
+    language: 'Python',
+    year: 2016,
+    stars: 1,
+    forks: 1,
+    featured: true,
+    category: 'Optimization',
+    summary:
+      'Clean, standalone Python implementation of the Follow-The-Regularized-Leader (FTRL-Proximal) online learning algorithm with L1/L2 regularization, well suited for high-dimensional sparse classification tasks.',
+    highlights: [
+      'Lightweight, readable reference implementation with minimal external dependencies',
+      'Designed for streaming updates and sparsity-inducing per-coordinate learning rates',
+    ],
+    tags: ['Online Learning', 'Optimization', 'Sparse Classification'],
+  },
+  {
+    name: 'mltools',
+    title: 'ML & Deep Learning Tools from Scratch',
+    url: 'https://github.com/beegieb/mltools',
+    language: 'Python',
+    year: 2014,
+    featured: false,
+    category: 'Machine Learning',
+    summary:
+      'A from-scratch Python toolkit implementing both classical linear/nonlinear regression models and neural/generative architectures — including MLPs, Restricted Boltzmann Machines (RBMs & Graph RBMs), and sparse filtering.',
+    highlights: [
+      'Custom training loop, neural layer abstractions, slice sampler, and weight visualization utilities',
+      'Covers supervised regression alongside unsupervised representation learning',
+    ],
+    tags: ['Deep Learning', 'RBM', 'Sparse Filtering', 'Regression'],
+  },
+  {
+    name: 'discrimination',
+    title: 'Schelling-Style Discrimination Models',
+    url: 'https://github.com/beegieb/discrimination',
+    language: 'Python',
+    year: 2019,
+    featured: false,
+    category: 'Simulation',
+    summary:
+      'Agent-based simulation code for exploring emergent segregation and group dynamics inspired by Thomas Schelling’s classic threshold model of spatial discrimination.',
+    highlights: [
+      'Compact Python playground for experimenting with local preference rules and macro-level dynamics',
+    ],
+    tags: ['Agent-Based Modeling', 'Complex Systems', 'Simulation'],
+  },
+];
+
+export const FEATURED_REPOS = REPOS.filter((repo) => repo.featured);

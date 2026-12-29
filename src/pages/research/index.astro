@@ -1,0 +1,53 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import ResearchCard from '@/components/ResearchCard.astro';
+import EmptyState from '@/components/EmptyState.astro';
+import { getPublishedResearch } from '@/lib/content';
+
+const projects = await getPublishedResearch();
+---
+
+<BaseLayout
+  title="Research"
+  description="Research projects, experiments, and technical writeups linked to open-source implementations."
+>
+  <header class="page-header">
+    <p class="page-kicker">Research &amp; Experiments</p>
+    <h1 class="page-title">Research</h1>
+    <p class="page-lead">
+      Project writeups, empirical studies, and prototypes — each linked directly to its
+      companion open-source repository on GitHub. For earlier standalone repositories, see{' '}
+      <a href="/open-source">Open Source</a>.
+    </p>
+  </header>
+
+  {import.meta.env.DEV && (
+    <div class="dev-notice">
+      <strong>Local dev mode:</strong> Draft research entries are previewed here and hidden
+      in production builds. Scaffold a new project with{' '}
+      <code>npm run new:research -- "Project Title"</code>.
+    </div>
+  )}
+
+  {projects.length === 0 ? (
+    <EmptyState
+      title="Research writeups coming soon"
+      description="This section is set up for upcoming research projects with dedicated project pages, mathematical notation, and direct links to open-source GitHub repositories."
+      hintCommand='npm run new:research -- "My Research Project"'
+    />
+  ) : (
+    <div class="card-stack">
+      {projects.map((project) => (
+        <ResearchCard project={project} />
+      ))}
+    </div>
+  )}
+</BaseLayout>
+
+<style>
+  .card-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 1.15rem;
+  }
+</style>

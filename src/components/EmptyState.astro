@@ -1,0 +1,57 @@
+---
+interface Props {
+  title: string;
+  description: string;
+  hintCommand?: string;
+}
+
+const { title, description, hintCommand } = Astro.props;
+---
+
+<div class="empty-state">
+  <h2 class="empty-title">{title}</h2>
+  <p class="empty-desc">{description}</p>
+  {import.meta.env.DEV && hintCommand && (
+    <p class="empty-hint">
+      Dev quick-start: run <code>{hintCommand}</code>
+    </p>
+  )}
+</div>
+
+<style>
+  .empty-state {
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 2rem 1.75rem;
+  }
+
+  .empty-title {
+    font-family: var(--font-serif);
+    font-size: 1.25rem;
+    margin: 0 0 0.45rem;
+  }
+
+  .empty-desc {
+    margin: 0;
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+    max-width: 36rem;
+  }
+
+  .empty-hint {
+    margin: 1rem 0 0;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+  }
+
+  .empty-hint code {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    background: var(--bg-subtle);
+    border: 1px solid var(--border);
+    padding: 0.14rem 0.4rem;
+    border-radius: 4px;
+    color: var(--text);
+  }
+</style>

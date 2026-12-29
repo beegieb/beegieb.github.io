@@ -1,0 +1,36 @@
+---
+import { render } from 'astro:content';
+import ProseLayout from '@/layouts/ProseLayout.astro';
+import { estimateReadingTime, getPublishedPosts, type BlogEntry } from '@/lib/content';
+
+export async function getStaticPaths() {
+  const posts = await getPublishedPosts();
+  return posts.map((post) => ({
+    params: { slug: post.id },
+    props: { post },
+  }));
+}
+
+interface Props {
+  post: BlogEntry;
+}
+
+const { post } = Astro.props;
+const { Content, headings } = await render(post);
+const readingTime = estimateReadingTime(post.body);
+---
+
+<ProseLayout
+  title={post.data.title}
+  description={post.data.description}
+  date={post.data.pubDate}
+  updatedDate={post.data.updatedDate}
+  readingTime={readingTime}
+  tags={post.data.tags}
+  draft={post.data.draft}
+  backHref="/blog"
+  backLabel="All blog posts"
+  headings={headings}
+>
+  <Content />
+</ProseLayout>

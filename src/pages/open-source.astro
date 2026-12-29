@@ -1,0 +1,132 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import RepoCard from '@/components/RepoCard.astro';
+import { REPOS } from '@/data/repos';
+import { SITE } from '@/data/site';
+
+const categories = Array.from(new Set(REPOS.map((repo) => repo.category)));
+---
+
+<BaseLayout
+  title="Open Source"
+  description="Curated open-source machine learning, reinforcement learning, and optimization repositories by Miroslaw Horbal."
+>
+  <header class="page-header">
+    <p class="page-kicker">Code &amp; Libraries</p>
+    <h1 class="page-title">Open Source</h1>
+    <p class="page-lead">
+      A curated selection of public repositories from{' '}
+      <a href={SITE.githubUrl} target="_blank" rel="noopener noreferrer">
+        github.com/{SITE.handle} &#8599;
+      </a>
+      — spanning reinforcement learning, multi-armed bandits, online optimization,
+      machine learning implementations, and competition solutions.
+    </p>
+  </header>
+
+  <div class="filter-bar" role="region" aria-label="Filter repositories by category">
+    <button type="button" class="filter-pill is-active" data-cat="all">
+      All ({REPOS.length})
+    </button>
+    {categories.map((cat) => (
+      <button type="button" class="filter-pill" data-cat={cat}>
+        {cat}
+      </button>
+    ))}
+  </div>
+
+  <div class="repo-stack">
+    {REPOS.map((repo) => (
+      <div data-repo-item data-cat={repo.category}>
+        <RepoCard repo={repo} />
+      </div>
+    ))}
+  </div>
+
+  <section class="more-link">
+    <p>
+      Looking for everything else? Browse all public repositories directly on{' '}
+      <a
+        href={`${SITE.githubUrl}?tab=repositories`}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        GitHub &#8599;
+      </a>
+      .
+    </p>
+  </section>
+</BaseLayout>
+
+<script is:inline>
+  (() => {
+    const buttons = document.querySelectorAll('.filter-pill');
+    const items = document.querySelectorAll('[data-repo-item]');
+    if (!buttons.length) return;
+
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const selected = btn.getAttribute('data-cat');
+        buttons.forEach((b) => b.classList.toggle('is-active', b === btn));
+        items.forEach((item) => {
+          const visible = selected === 'all' || item.getAttribute('data-cat') === selected;
+          item.style.display = visible ? '' : 'none';
+        });
+      });
+    });
+  })();
+</script>
+
+<style>
+  .filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    margin-bottom: 1.75rem;
+  }
+
+  .filter-pill {
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    padding: 0.3rem 0.7rem;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--bg-elevated);
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+  }
+
+  .filter-pill:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .filter-pill.is-active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #ffffff;
+  }
+
+  :global(html[data-theme='dark']) .filter-pill.is-active {
+    color: #0e141b;
+  }
+
+  .repo-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 1.15rem;
+  }
+
+  .more-link {
+    margin-top: 2.25rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--border);
+    color: var(--text-secondary);
+    font-size: 0.94rem;
+  }
+
+  .more-link p {
+    margin: 0;
+  }
+</style>

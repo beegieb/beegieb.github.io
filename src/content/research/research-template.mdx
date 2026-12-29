@@ -1,0 +1,42 @@
+---
+title: "Example Research Project Writeup"
+summary: "A draft research project template showing how to pair an in-depth writeup, equations, and experimental results with direct links to an open-source GitHub repository."
+date: 2026-12-29
+status: "active"
+tags: ["Template", "Reinforcement Learning"]
+repoUrl: "https://github.com/beegieb/MultiArmedBandits"
+repoLabel: "beegieb/MultiArmedBandits"
+draft: true
+---
+
+This is a **draft research template** visible only in `npm run dev`. Any research project you add to `src/content/research/` gets:
+
+- A card on `/research` (and on the home page once published)
+- Direct outbound buttons to your **GitHub repo** (`repoUrl`), optional **paper/preprint** (`paperUrl`), and optional **demo** (`demoUrl`)
+- Full Markdown/MDX support with KaTeX math, syntax-highlighted code, and an automatic Table of Contents
+
+## Motivation
+
+Summarize the research question, hypothesis, or problem formulation here.
+
+## Method
+
+Describe your approach, notation, or estimator:
+
+$$
+\hat{Q}_t(a) = \frac{1}{N_t(a)} \sum_{i=1}^{t} \mathbf{1}[A_i = a] R_i
+$$
+
+## Reproducing the Experiments
+
+Link readers directly to the companion repository with quick setup instructions:
+
+```bash
+git clone https://github.com/beegieb/your-project.git
+cd your-project
+python run_experiments.py
+```
+
+## Next Steps
+
+Flip `draft: false` in the frontmatter when you are ready to publish this project to your live site.

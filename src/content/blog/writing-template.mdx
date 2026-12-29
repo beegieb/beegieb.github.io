@@ -1,0 +1,43 @@
+---
+title: "Writing Template: Math, Code, and Notes"
+description: "A draft reference post demonstrating Markdown, KaTeX equations, syntax highlighting, and table of contents generation. Automatically hidden in production builds while draft: true."
+pubDate: 2026-12-29
+tags: ["Template", "Machine Learning", "Optimization"]
+draft: true
+---
+
+This is a **draft template** visible only during local development (`npm run dev`). Because `draft: true` is set in the frontmatter above, it will **not** appear in production builds (`npm run build`) or in your RSS feed.
+
+Use this file as a reference for formatting, or delete it whenever you are ready.
+
+## Mathematical Notation (KaTeX)
+
+Inline math works with single dollar signs, such as an $L_1$/$L_2$-regularized weight update $w_{t,i}$, and display equations work with double dollar signs:
+
+$$
+w_{t+1} = \arg\min_w \left( g_{1:t} \cdot w + \frac{1}{2} \sum_{s=1}^{t} \sigma_s \|w - w_s\|_2^2 + \lambda_1 \|w\|_1 \right)
+$$
+
+## Syntax-Highlighted Code
+
+Code blocks automatically adapt to both light and dark themes:
+
+```python
+import numpy as np
+
+def thompson_sample(alpha: np.ndarray, beta: np.ndarray) -> int:
+    """Sample from Beta posteriors and select the highest-scoring arm."""
+    samples = np.random.beta(alpha, beta)
+    return int(np.argmax(samples))
+```
+
+## Quotes and Tables
+
+> Keep drafts in `src/content/blog/` with `draft: true` while iterating, then flip to `draft: false` when ready to publish.
+
+| Feature | How to use |
+| --- | --- |
+| New blog post | `npm run new:post -- "My Post Title"` |
+| New research project | `npm run new:research -- "Project Name"` |
+| Hide from production | Set `draft: true` in frontmatter |
+| Publish to GitHub Pages | Commit and push to `main` |

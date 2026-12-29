@@ -1,0 +1,148 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PostRow from '@/components/PostRow.astro';
+import EmptyState from '@/components/EmptyState.astro';
+import { getPublishedPosts, groupByYear } from '@/lib/content';
+
+const posts = await getPublishedPosts();
+const grouped = groupByYear(posts, (post) => post.data.pubDate);
+const allTags = Array.from(
+  new Set(posts.flatMap((post) => post.data.tags)),
+).sort((a, b) => a.localeCompare(b));
+---
+
+<BaseLayout
+  title="Blog"
+  description="Essays, machine learning notes, and technical writeups by Miroslaw Horbal."
+>
+  <header class="page-header">
+    <p class="page-kicker">Writing</p>
+    <h1 class="page-title">Blog</h1>
+    <p class="page-lead">
+      Notes on machine learning, optimization, reinforcement learning, and software engineering.
+      Subscribe via <a href="/rss.xml">RSS</a>.
+    </p>
+  </header>
+
+  {import.meta.env.DEV && (
+    <div class="dev-notice">
+      <strong>Local dev mode:</strong> Draft posts (marked with a <code>DRAFT</code> badge)
+      are shown here for preview and automatically excluded from production builds. Create a new
+      post with <code>npm run new:post -- "Your Post Title"</code>.
+    </div>
+  )}
+
+  {posts.length === 0 ? (
+    <EmptyState
+      title="No posts published yet"
+      description="This space is ready for future essays and technical notes. Add a Markdown or MDX file to src/content/blog/ with draft: false to publish."
+      hintCommand='npm run new:post -- "My First Post"'
+    />
+  ) : (
+    <>
+      {allTags.length > 0 && (
+        <div class="filter-bar" role="region" aria-label="Filter posts by topic">
+          <button type="button" class="filter-pill is-active" data-tag="all">
+            All ({posts.length})
+          </button>
+          {allTags.map((tag) => (
+            <button type="button" class="filter-pill" data-tag={tag}>
+              {tag}
+            </button>
+          ))}
+        </div>
+      )}
+
+      {grouped.map(({ year, items }) => (
+        <section class="year-group" data-year-group>
+          <h2 class="year-heading">{year}</h2>
+          <div>
+            {items.map((post) => (
+              <PostRow post={post} />
+            ))}
+          </div>
+        </section>
+      ))}
+    </>
+  )}
+</BaseLayout>
+
+<script is:inline>
+  (() => {
+    const buttons = document.querySelectorAll('.filter-pill');
+    const rows = document.querySelectorAll('.post-row');
+    const groups = document.querySelectorAll('[data-year-group]');
+    if (!buttons.length) return;
+
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const selected = btn.getAttribute('data-tag');
+        buttons.forEach((b) => b.classList.toggle('is-active', b === btn));
+
+        rows.forEach((row) => {
+          const tags = (row.getAttribute('data-tags') || '').split(',').filter(Boolean);
+          const visible = selected === 'all' || tags.includes(selected);
+          row.style.display = visible ? '' : 'none';
+        });
+
+        groups.forEach((group) => {
+          const hasVisible = Array.from(group.querySelectorAll('.post-row')).some(
+            (r) => r.style.display !== 'none',
+          );
+          group.style.display = hasVisible ? '' : 'none';
+        });
+      });
+    });
+  })();
+</script>
+
+<style>
+  .filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    margin-bottom: 2rem;
+  }
+
+  .filter-pill {
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    padding: 0.3rem 0.7rem;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--bg-elevated);
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+  }
+
+  .filter-pill:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .filter-pill.is-active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #ffffff;
+  }
+
+  :global(html[data-theme='dark']) .filter-pill.is-active {
+    color: #0e141b;
+  }
+
+  .year-group + .year-group {
+    margin-top: 2.5rem;
+  }
+
+  .year-heading {
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--text-muted);
+    letter-spacing: 0.05em;
+    padding-bottom: 0.5rem;
+    margin: 0 0 0.25rem;
+    border-bottom: 1px solid var(--border);
+  }
+</style>

@@ -1,0 +1,155 @@
+---
+import { extractRepoName, formatMonthYear, type ResearchEntry } from '@/lib/content';
+
+interface Props {
+  project: ResearchEntry;
+}
+
+const { project } = Astro.props;
+const { title, summary, date, status, tags, repoUrl, repoLabel, paperUrl, demoUrl, draft } =
+  project.data;
+---
+
+<article class="research-card">
+  <div class="research-meta">
+    <time datetime={date.toISOString()}>{formatMonthYear(date)}</time>
+    <span class={`badge badge-${status}`}>{status}</span>
+    {draft && <span class="badge badge-draft">Draft</span>}
+  </div>
+
+  <h3 class="research-title">
+    <a href={`/research/${project.id}`}>{title}</a>
+  </h3>
+
+  <p class="research-summary">{summary}</p>
+
+  <div class="research-footer">
+    {tags.length > 0 && (
+      <ul class="tag-list" aria-label="Research topics">
+        {tags.map((tag) => (
+          <li class="tag">{tag}</li>
+        ))}
+      </ul>
+    )}
+
+    <div class="research-links">
+      <a href={`/research/${project.id}`} class="link-writeup">Writeup &rarr;</a>
+      {repoUrl && (
+        <a
+          href={repoUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="link-repo"
+        >
+          {repoLabel ?? extractRepoName(repoUrl)} &#8599;
+        </a>
+      )}
+      {paperUrl && (
+        <a
+          href={paperUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="link-external"
+        >
+          Paper &#8599;
+        </a>
+      )}
+      {demoUrl && (
+        <a
+          href={demoUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="link-external"
+        >
+          Demo &#8599;
+        </a>
+      )}
+    </div>
+  </div>
+</article>
+
+<style>
+  .research-card {
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 1.35rem 1.5rem;
+    box-shadow: var(--shadow-sm);
+    transition: border-color 0.16s ease, box-shadow 0.16s ease;
+  }
+
+  .research-card:hover {
+    border-color: var(--border-strong);
+    box-shadow: var(--shadow-md);
+  }
+
+  .research-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    margin-bottom: 0.55rem;
+  }
+
+  .research-title {
+    font-family: var(--font-serif);
+    font-size: 1.3rem;
+    font-weight: 500;
+    margin: 0 0 0.5rem;
+  }
+
+  .research-title a {
+    color: var(--text);
+  }
+
+  .research-title a:hover {
+    color: var(--accent);
+  }
+
+  .research-summary {
+    margin: 0 0 1rem;
+    font-size: 0.95rem;
+    line-height: 1.65;
+    color: var(--text-secondary);
+  }
+
+  .research-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding-top: 0.8rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .research-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.95rem;
+    font-size: 0.86rem;
+    font-weight: 500;
+  }
+
+  .link-repo {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--text-secondary);
+  }
+
+  .link-repo:hover {
+    color: var(--accent);
+  }
+
+  .link-external {
+    color: var(--text-secondary);
+  }
+
+  .link-external:hover {
+    color: var(--accent);
+  }
+</style>

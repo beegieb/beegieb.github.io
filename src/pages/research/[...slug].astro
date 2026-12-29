@@ -1,0 +1,50 @@
+---
+import { render } from 'astro:content';
+import ProseLayout from '@/layouts/ProseLayout.astro';
+import { extractRepoName, getPublishedResearch, type ResearchEntry } from '@/lib/content';
+
+export async function getStaticPaths() {
+  const projects = await getPublishedResearch();
+  return projects.map((project) => ({
+    params: { slug: project.id },
+    props: { project },
+  }));
+}
+
+interface Props {
+  project: ResearchEntry;
+}
+
+const { project } = Astro.props;
+const { Content, headings } = await render(project);
+
+const actions: Array<{ label: string; href: string; primary?: boolean }> = [];
+if (project.data.repoUrl) {
+  actions.push({
+    label: `Code: ${project.data.repoLabel ?? extractRepoName(project.data.repoUrl)}`,
+    href: project.data.repoUrl,
+    primary: true,
+  });
+}
+if (project.data.paperUrl) {
+  actions.push({ label: 'Paper / Preprint', href: project.data.paperUrl });
+}
+if (project.data.demoUrl) {
+  actions.push({ label: 'Interactive Demo', href: project.data.demoUrl });
+}
+---
+
+<ProseLayout
+  title={project.data.title}
+  description={project.data.summary}
+  date={project.data.date}
+  tags={project.data.tags}
+  status={project.data.status}
+  draft={project.data.draft}
+  backHref="/research"
+  backLabel="All research"
+  headings={headings}
+  actions={actions}
+>
+  <Content />
+</ProseLayout>

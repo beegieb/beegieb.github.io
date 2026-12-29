@@ -1,0 +1,51 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { SITE } from '@/data/site';
+---
+
+<BaseLayout
+  title="About"
+  description={`About ${SITE.name} — background, interests, and links.`}
+>
+  <header class="page-header">
+    <p class="page-kicker">About</p>
+    <h1 class="page-title">{SITE.name}</h1>
+    <p class="page-lead">
+      Based in {SITE.location}. Interested in machine learning, reinforcement learning,
+      optimization, and building clean open-source tools.
+    </p>
+  </header>
+
+  <div class="prose">
+    <p>
+      Welcome to my personal site. I use this space to share technical essays,
+      writeups on ongoing research projects, and links to open-source code published
+      under <a href={SITE.githubUrl} target="_blank" rel="noopener noreferrer">@{SITE.handle}</a>.
+    </p>
+
+    <h2>Focus Areas</h2>
+    <ul>
+      <li>Machine learning algorithms, probabilistic modeling, and optimization</li>
+      <li>Reinforcement learning, multi-armed bandits, and sequential decision making</li>
+      <li>Reproducible experiments, simulation tools, and open-source software</li>
+    </ul>
+
+    <h2>Elsewhere</h2>
+    <ul>
+      <li>
+        <strong>GitHub:</strong>{' '}
+        <a href={SITE.githubUrl} target="_blank" rel="noopener noreferrer">
+          github.com/{SITE.handle}
+        </a>
+      </li>
+      <li>
+        <strong>RSS:</strong> <a href="/rss.xml">Subscribe to blog updates</a>
+      </li>
+      {SITE.email && (
+        <li>
+          <strong>Email:</strong> <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+        </li>
+      )}
+    </ul>
+  </div>
+</BaseLayout>

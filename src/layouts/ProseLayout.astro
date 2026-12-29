@@ -1,0 +1,205 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import { formatDate } from '@/lib/content';
+import type { MarkdownHeading } from 'astro';
+
+interface ActionLink {
+  label: string;
+  href: string;
+  primary?: boolean;
+}
+
+interface Props {
+  title: string;
+  description: string;
+  date: Date;
+  updatedDate?: Date;
+  readingTime?: string;
+  tags?: string[];
+  draft?: boolean;
+  status?: 'active' | 'completed' | 'preprint' | 'archived';
+  backHref: string;
+  backLabel: string;
+  headings?: MarkdownHeading[];
+  actions?: ActionLink[];
+}
+
+const {
+  title,
+  description,
+  date,
+  updatedDate,
+  readingTime,
+  tags = [],
+  draft = false,
+  status,
+  backHref,
+  backLabel,
+  headings = [],
+  actions = [],
+} = Astro.props;
+
+const tocHeadings = headings.filter((h) => h.depth >= 2 && h.depth <= 3);
+---
+
+<BaseLayout title={title} description={description} ogType="article">
+  <article>
+    <nav class="back-nav" aria-label="Breadcrumb">
+      <a href={backHref} class="back-link">&larr; {backLabel}</a>
+    </nav>
+
+    <header class="article-header">
+      <div class="article-meta">
+        <time datetime={date.toISOString()}>{formatDate(date)}</time>
+        {readingTime && (
+          <>
+            <span aria-hidden="true">&middot;</span>
+            <span>{readingTime}</span>
+          </>
+        )}
+        {updatedDate && (
+          <>
+            <span aria-hidden="true">&middot;</span>
+            <span>Updated {formatDate(updatedDate, 'short')}</span>
+          </>
+        )}
+        {status && <span class={`badge badge-${status}`}>{status}</span>}
+        {draft && <span class="badge badge-draft">Draft</span>}
+      </div>
+
+      <h1 class="article-title">{title}</h1>
+      <p class="article-lead">{description}</p>
+
+      {actions.length > 0 && (
+        <div class="action-row">
+          {actions.map((action) => (
+            <a
+              href={action.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              class:list={['btn', action.primary && 'btn-primary']}
+            >
+              <span>{action.label}</span>
+              <span aria-hidden="true">&#8599;</span>
+            </a>
+          ))}
+        </div>
+      )}
+
+      {tags.length > 0 && (
+        <ul class="tag-list article-tags" aria-label="Topics">
+          {tags.map((tag) => (
+            <li class="tag">{tag}</li>
+          ))}
+        </ul>
+      )}
+    </header>
+
+    {tocHeadings.length >= 2 && (
+      <details class="toc" open>
+        <summary class="toc-summary">Contents</summary>
+        <ol class="toc-list">
+          {tocHeadings.map((heading) => (
+            <li class:list={[heading.depth === 3 && 'toc-sub']}>
+              <a href={`#${heading.slug}`}>{heading.text}</a>
+            </li>
+          ))}
+        </ol>
+      </details>
+    )}
+
+    <div class="prose">
+      <slot />
+    </div>
+  </article>
+</BaseLayout>
+
+<style>
+  .back-nav {
+    margin-bottom: 1.75rem;
+  }
+
+  .back-link {
+    font-size: 0.88rem;
+    color: var(--text-muted);
+    font-weight: 500;
+  }
+
+  .back-link:hover {
+    color: var(--accent);
+  }
+
+  .article-header {
+    padding-bottom: 2rem;
+    margin-bottom: 2.25rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .article-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.55rem;
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    margin-bottom: 0.85rem;
+  }
+
+  .article-title {
+    font-size: clamp(1.95rem, 4vw, 2.55rem);
+    line-height: 1.16;
+    margin: 0 0 0.85rem;
+  }
+
+  .article-lead {
+    font-size: 1.1rem;
+    line-height: 1.65;
+    color: var(--text-secondary);
+    margin: 0;
+  }
+
+  .article-tags {
+    margin-top: 1.25rem;
+  }
+
+  .toc {
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 1rem 1.25rem;
+    margin-bottom: 2.25rem;
+  }
+
+  .toc-summary {
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .toc-list {
+    list-style: none;
+    padding: 0;
+    margin: 0.75rem 0 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+
+  .toc-list a {
+    font-size: 0.92rem;
+    color: var(--text-secondary);
+  }
+
+  .toc-list a:hover {
+    color: var(--accent);
+  }
+
+  .toc-sub {
+    padding-left: 1rem;
+  }
+</style>

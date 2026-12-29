@@ -1,0 +1,182 @@
+---
+import type { OpenSourceRepo } from '@/data/repos';
+
+interface Props {
+  repo: OpenSourceRepo;
+  compact?: boolean;
+}
+
+const { repo, compact = false } = Astro.props;
+---
+
+<article class:list={['repo-card', compact && 'repo-card-compact']}>
+  <div class="repo-top">
+    <div class="repo-heading">
+      <h3 class="repo-title">
+        <a href={repo.url} target="_blank" rel="noopener noreferrer">
+          {repo.title}
+          <span class="ext-arrow" aria-hidden="true">&#8599;</span>
+        </a>
+      </h3>
+      <div class="repo-meta">
+        <span class="repo-slug">beegieb/{repo.name}</span>
+        <span aria-hidden="true">&middot;</span>
+        <span>{repo.language}</span>
+        <span aria-hidden="true">&middot;</span>
+        <span>{repo.year}</span>
+        {repo.stars ? (
+          <>
+            <span aria-hidden="true">&middot;</span>
+            <span title={`${repo.stars} stars on GitHub`}>&#9733; {repo.stars}</span>
+          </>
+        ) : null}
+      </div>
+    </div>
+    <span class="repo-category">{repo.category}</span>
+  </div>
+
+  <p class="repo-summary">{repo.summary}</p>
+
+  {!compact && repo.highlights.length > 0 && (
+    <ul class="repo-highlights">
+      {repo.highlights.map((item) => (
+        <li>{item}</li>
+      ))}
+    </ul>
+  )}
+
+  <div class="repo-footer">
+    <ul class="tag-list" aria-label="Topics">
+      {repo.tags.map((tag) => (
+        <li class="tag">{tag}</li>
+      ))}
+    </ul>
+    <a
+      href={repo.url}
+      target="_blank"
+      rel="noopener noreferrer"
+      class="repo-cta"
+    >
+      View on GitHub &rarr;
+    </a>
+  </div>
+</article>
+
+<style>
+  .repo-card {
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 1.35rem 1.5rem;
+    box-shadow: var(--shadow-sm);
+    transition: border-color 0.16s ease, box-shadow 0.16s ease;
+  }
+
+  .repo-card:hover {
+    border-color: var(--border-strong);
+    box-shadow: var(--shadow-md);
+  }
+
+  .repo-card-compact {
+    padding: 1.15rem 1.3rem;
+  }
+
+  .repo-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 0.65rem;
+  }
+
+  .repo-title {
+    font-family: var(--font-serif);
+    font-size: 1.24rem;
+    font-weight: 500;
+    margin: 0 0 0.25rem;
+    line-height: 1.25;
+  }
+
+  .repo-title a {
+    color: var(--text);
+  }
+
+  .repo-title a:hover {
+    color: var(--accent);
+  }
+
+  .ext-arrow {
+    font-family: var(--font-sans);
+    font-size: 0.85em;
+    color: var(--text-muted);
+    margin-left: 0.25rem;
+  }
+
+  .repo-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem;
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    color: var(--text-muted);
+  }
+
+  .repo-slug {
+    color: var(--text-secondary);
+  }
+
+  .repo-category {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--accent);
+    background: var(--accent-soft);
+    padding: 0.2rem 0.55rem;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+
+  .repo-summary {
+    margin: 0 0 0.9rem;
+    font-size: 0.95rem;
+    line-height: 1.65;
+    color: var(--text-secondary);
+  }
+
+  .repo-highlights {
+    margin: 0 0 1rem;
+    padding-left: 1.15rem;
+    font-size: 0.9rem;
+    line-height: 1.6;
+    color: var(--text-secondary);
+  }
+
+  .repo-highlights li + li {
+    margin-top: 0.3rem;
+  }
+
+  .repo-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .repo-cta {
+    font-size: 0.85rem;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+
+  @media (max-width: 640px) {
+    .repo-top {
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+  }
+</style>
