@@ -1,7 +1,7 @@
 ---
 title: "The Lindy Effect and Humility: Ancient Wisdom in a Statistical Framework"
 description: "Why ideas that survive for millennia deserve epistemic humility — exploring the statistical mechanism behind the Lindy Effect, reality-testing across cultures, and the dangers of mistaking our models for reality."
-pubDate: 2026-12-30
+pubDate: 2026-03-23
 tags: ["Statistics", "Epistemology", "Complexity", "Essays"]
 draft: false
 ---

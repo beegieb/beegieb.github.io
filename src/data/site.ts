@@ -19,10 +19,12 @@ export const SITE = {
   location: 'Cambridge, UK',
   url: 'https://beegieb.github.io',
   githubUrl: 'https://github.com/beegieb',
+  soundcloudUrl: 'https://soundcloud.com/miro-h-electronic',
   email: 'miroslaw.horbal@gmail.com',
   // Optional: add Google Scholar, X/Twitter, LinkedIn, etc.
   socials: [
     { label: 'GitHub', href: 'https://github.com/beegieb', external: true },
+    { label: 'SoundCloud', href: 'https://soundcloud.com/miro-h-electronic', external: true },
     { label: 'Email', href: 'mailto:miroslaw.horbal@gmail.com', external: false },
     { label: 'RSS', href: '/rss.xml', external: false },
   ] satisfies SocialLink[],

@@ -1,7 +1,7 @@
 ---
 title: "Our Cyborg Destiny Is Getting Off Our Phones"
 description: "Humans have always been defined by symbiosis with tools. The right future for AI isn't a shinier engagement trap — it's a user-aligned digital secretary that filters the noise so we can get off our phones and back into the physical world."
-pubDate: 2026-12-31
+pubDate: 2026-04-04
 tags: ["AI", "Attention Economy", "Alignment", "Essays"]
 featured: true
 draft: false
