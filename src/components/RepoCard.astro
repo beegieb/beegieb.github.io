@@ -60,7 +60,7 @@ const isExternal = (href: string) => /^https?:\/\//.test(href);
           rel={isExternal(repo.paperUrl) ? 'noopener noreferrer' : undefined}
           class="repo-cta"
         >
-          {isExternal(repo.paperUrl) ? 'Writeup ↗' : 'Paper →'}
+          {repo.paperLabel ?? 'Paper'} {isExternal(repo.paperUrl) ? '↗' : '→'}
         </a>
       )}
       {repo.explorerUrl && (

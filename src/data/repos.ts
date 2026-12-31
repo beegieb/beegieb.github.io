@@ -3,6 +3,7 @@ export interface OpenSourceRepo {
   title: string;
   url: string;
   paperUrl?: string;
+  paperLabel?: string;
   explorerUrl?: string;
   language: string;
   year: number;
@@ -31,8 +32,9 @@ export const REPOS: OpenSourceRepo[] = [
     name: 'geometric-dnn',
     title: 'Geometric DNN — Spacetime Clifford Algebra in Neural Networks',
     url: 'https://github.com/beegieb/geometric-dnn',
-    paperUrl: '/geometric-dnn/',
-    explorerUrl: '/geometric-dnn/explorer/',
+    paperUrl: 'https://beegieb.github.io/geometric-dnn/',
+    paperLabel: 'Paper',
+    explorerUrl: 'https://beegieb.github.io/geometric-dnn/explorer/',
     language: 'Python',
     year: 2026,
     featured: true,
@@ -51,6 +53,7 @@ export const REPOS: OpenSourceRepo[] = [
     title: 'The Media Landscape — Dynamical Systems Study of Attention & Polarization',
     url: 'https://github.com/beegieb/media-landscape',
     paperUrl: 'https://beegieb.github.io/media-landscape/',
+    paperLabel: 'Writeup',
     language: 'Python',
     year: 2026,
     featured: true,
