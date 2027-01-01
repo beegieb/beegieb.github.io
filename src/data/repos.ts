@@ -14,6 +14,7 @@ export interface OpenSourceRepo {
     | 'Research'
     | 'Machine Learning'
     | 'Reinforcement Learning'
+    | 'Statistics'
     | 'Optimization'
     | 'Simulation'
     | 'Competitions';
@@ -117,6 +118,40 @@ export const REPOS: OpenSourceRepo[] = [
       'Built-in summary reporting, accuracy and cumulative-payout plotting with confidence intervals, and CSV export',
     ],
     tags: ['Bandits', 'Thompson Sampling', 'Simulation', 'Online Decision Making'],
+  },
+  {
+    name: 'bayes-abtest',
+    title: 'Bayesian A/B Testing Toolkit',
+    url: 'https://github.com/beegieb/bayes-abtest',
+    language: 'Python',
+    year: 2022,
+    featured: false,
+    category: 'Statistics',
+    summary:
+      'Lightweight Python package for Bayesian A/B and multi-variant testing using closed-form conjugate models and Monte Carlo decision scoring across conversion, count, ARPPU, and zero-inflated ARPU metrics.',
+    highlights: [
+      'Implements Beta-Binomial, Gamma-Poisson (with Empirical Bayes Negative Binomial MLE prior fitting), Inverse-Gamma-Exponential, and compound zero-inflated ARPU models',
+      'Computes probability best, absolute expected loss, and relative expected loss with conservative Monte Carlo standard-error bounds',
+      'Supports multi-variant one-vs-best and one-vs-control comparisons plus an optional time-window novelty/learning estimator',
+    ],
+    tags: ['Bayesian Inference', 'A/B Testing', 'Monte Carlo', 'SciPy'],
+  },
+  {
+    name: 'data-science-models',
+    title: 'Data Science Models — Engagement, LTV & Bass Diffusion',
+    url: 'https://github.com/beegieb/data-science-models',
+    language: 'Python',
+    year: 2022,
+    featured: false,
+    category: 'Statistics',
+    summary:
+      'Lightweight Python library of probabilistic product forecasting models implementing discrete-time Beta-Geometric retention and activity modeling, cohort LTV estimation, and Bass product diffusion curves.',
+    highlights: [
+      'DiscreteTimeEngagementModel combines Beta-Geometric survival and conditional Beta activity with weighted MLE fitting, LTV, median lifetime, and Monte Carlo trajectory simulation',
+      'EngagementModel wraps multi-metric pandas cohort forecasting with automatic scaling across engagement and payment series',
+      'BassModel implements closed-form Bass diffusion CDF/PMF curves and bounded SciPy fitting for product adoption forecasting',
+    ],
+    tags: ['Probabilistic Modeling', 'Retention & LTV', 'Bass Diffusion', 'SciPy'],
   },
   {
     name: 'FTRLProximal',
